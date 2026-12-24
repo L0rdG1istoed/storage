@@ -1,0 +1,24 @@
+import csv
+
+filename = 'numbers.csv'
+
+# 1. Создаём CSV-файл с числовыми значениями
+rows = [[10, 20, 30], [5, 15, 25], [100, 200, 300]]
+
+with open(filename, mode='w', newline='', encoding='utf-8') as file:
+  writer = csv.writer(file)
+  writer.writerows(rows)
+
+# 2. Читаем файл, суммируем значения в каждой строке и считаем общий итог
+total_sum = 0
+
+with open(filename, mode='r', encoding='utf-8') as file:
+  reader = csv.reader(file)
+  for index, row in enumerate(reader, start=1):
+    # Переводим строковые значения из CSV в числа
+    numbers = [int(num) for num in row]
+    row_sum = sum(numbers)
+    total_sum += row_sum
+    print(f'Строка {index} {numbers}: сумма = {row_sum}')
+
+print(total_sum)

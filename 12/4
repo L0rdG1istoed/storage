@@ -1,0 +1,22 @@
+import csv
+import json
+
+# 1. ИЗ CSV В JSON
+# Открываем таблицу на чтение ('r') и превращаем её в обычный список строк
+with open('data.csv', 'r', encoding='utf-8') as f:
+    table = list(csv.reader(f, delimiter=';'))
+
+# Открываем новый файл на запись ('w') и сохраняем туда этот список как JSON
+with open('data.json', 'w', encoding='utf-8') as f:
+    json.dump(table, f, ensure_ascii=False, indent=4)
+
+
+# 2. ИЗ JSON ОБРАТНО В CSV
+# Читаем список обратно из JSON-файла
+with open('data.json', 'r', encoding='utf-8') as f:
+    table = json.load(f)
+
+# Записываем этот список обратно в новую таблицу
+with open('new_data.csv', 'w', encoding='utf-8', newline='') as f:
+    writer = csv.writer(f, delimiter=';')
+    writer.writerows(table)

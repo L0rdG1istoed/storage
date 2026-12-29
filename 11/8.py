@@ -16,4 +16,4 @@ with open('file_b.txt', 'w', encoding='utf-8') as f:
     f.write("Первая строка\nВторая строкА\nТретья строка\n")
 
 diff_line = f8('file_a.txt', 'file_b.txt')
-print(f"Номеp строки: {diff_line}")
+print(diff_line)
